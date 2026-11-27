@@ -17,6 +17,8 @@ under the Apache-2.0 license:
 
 **<https://github.com/pdh0085/dhonomos>**
 
+Project page: <https://dhplab.com/dhonomos/>
+
 ![The device list of the Dhonomos web UI, showing simulated devices](/images/dhonomos/devices.png)
 
 This post explains why it exists, what it does today, and what it does not do yet.

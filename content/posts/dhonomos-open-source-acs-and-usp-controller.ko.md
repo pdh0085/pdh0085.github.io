@@ -17,6 +17,8 @@ ACS와 USP Controller를 Rust 프로그램 하나로 만든 **Dhonomos**를 Apac
 
 **<https://github.com/pdh0085/dhonomos>**
 
+프로젝트 소개 페이지: <https://dhplab.com/ko/dhonomos/>
+
 ![Dhonomos 웹 UI의 장비 목록. 화면의 장비는 시뮬레이터다](/images/dhonomos/devices.png)
 
 왜 만들었는지, 지금 무엇을 하는지, 아직 무엇을 못 하는지 적는다.
