@@ -28,16 +28,20 @@ This post explains why it exists, what it does today, and what it does not do ye
 I am a software developer at Lightspeed International, a Taiwanese maker of routers and
 LTE/5G CPEs. Testing firmware means talking to the devices the
 way an operator's server does: reading parameters, changing settings, pushing firmware, and
-waking devices that sit behind NAT. For that we needed a server we could run in the lab, read
+waking devices that sit behind NAT. For that I needed a server I could run in the lab, read
 the code of, and change when a device did something unusual.
+
+The test server I could use did not allow that. It was closed, so I could not see what it
+supported, and nothing said how many devices it could take or how fast it handled them.
+Above all, I could not change or extend its authentication or its features.
 
 The open-source choices were few. Commercial ACS products are expensive and closed. The
 best-known open-source ACS is licensed under the AGPL, which many companies will not run
 or modify. And open-source USP Controllers that a small team can actually deploy are rare,
 even though USP Agents (such as the open-source obuspa) are already in products.
 
-So Dhonomos started as a test helper in our lab and grew into a full server. The company
-agreed to release it as open source.
+So I started writing Dhonomos myself, as a personal project; nobody commissioned it. It began
+as a test helper and grew into a full server. The company agreed to release it as open source.
 
 ## What It Does
 
@@ -93,7 +97,7 @@ simulator and the benchmark harness are in the repository (`crates/simulator`,
 
 A management server sits on the internet edge of an ISP and parses input from tens of
 thousands of devices it does not control. Memory safety matters there, and so does a small,
-predictable footprint. Rust gave us both, plus a strong ecosystem for the parts we needed:
+predictable footprint. Rust gave me both, plus a strong ecosystem for the parts I needed:
 tokio and axum for the network side, sqlx with compile-time checked queries for PostgreSQL,
 prost for USP protobuf, rustls for TLS. `unsafe` is forbidden in every crate but one,
 which has a single, documented `getsockopt` call, and the protocol parsers have fuzz targets.
@@ -108,7 +112,7 @@ Honesty first:
 - The operations guides are in Korean; the README is in English, the installation guide in English and Korean.
 - Full multi-tenancy is not there yet.
 - It has been tested with OpenWrt-based CPEs and with simulators. Devices from other vendors
-  may show behaviour we have not met yet. Reports are very welcome.
+  may show behaviour I have not met yet. Reports are very welcome.
 
 ## Try It
 
