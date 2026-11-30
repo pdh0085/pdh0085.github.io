@@ -105,7 +105,7 @@ Honesty first:
 - It is **pre-1.0**. There are no releases yet; you build it from source. Flags, the API and
   the database schema can still change.
 - There has been **no external security review** yet, only internal ones.
-- The operations guides are in Korean; the README and the installation guide are in English.
+- The operations guides are in Korean; the README is in English, the installation guide in English and Korean.
 - Full multi-tenancy is not there yet.
 - It has been tested with OpenWrt-based CPEs and with simulators. Devices from other vendors
   may show behaviour we have not met yet. Reports are very welcome.
@@ -115,8 +115,8 @@ Honesty first:
 ```bash
 git clone https://github.com/pdh0085/dhonomos.git && cd dhonomos
 docker build -t dhonomos:dev .
-cp deploy/dhonomos.env.example deploy/dhonomos.env   # fill in the secrets, CPE credentials, ACS cert
-docker compose -f deploy/docker-compose.yml up -d
+cp deploy/dhonomos.env.example deploy/dhonomos.env   # fill in the secrets (MQTT_* too), CPE credentials, ACS cert
+docker compose --env-file deploy/dhonomos.env -f deploy/docker-compose.yml up -d
 ```
 
 Then point a CPE's ACS URL at the server. The

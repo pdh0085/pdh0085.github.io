@@ -76,7 +76,7 @@ musl 바이너리 하나로, 약 22 MB다.
 ## 성능
 
 12코어 Xeon E5-2630(2.3 GHz)에 PostgreSQL을 같은 호스트에 두고, 시뮬레이터로 **가상 CPE
-5만 대가 초당 약 2,000건의 정기 Inform**을 60초 동안 보냈다. 오류는 없었고, Inform p50
+5만 대가 초당 약 2,000건의 주기 Inform**을 60초 동안 보냈다. 오류는 없었고, Inform p50
 9.9 ms, p99 441 ms, 서버 메모리는 **113 MB**였다. 이 측정은 DB 풀과 동시 세션 한도를 기본값보다
 늘린 설정(연결 96개, 동시 세션 4,096)이다. 기본값으로는 같은 부하에서 세션의 5.7%가 503으로
 거절된다. 시뮬레이터와 벤치마크 도구가 저장소에 있으니(`crates/simulator`,
@@ -97,7 +97,7 @@ musl 바이너리 하나로, 약 22 MB다.
 - **1.0 전**이다. 아직 릴리스가 없어 소스에서 빌드해야 한다. 플래그, API, DB 스키마가 아직
   바뀔 수 있다.
 - **외부 보안 리뷰**는 아직 받지 않았다. 내부 리뷰만 했다.
-- 운영 가이드는 한국어이고, README와 설치 가이드는 영어다.
+- 운영 가이드는 한국어이고, README는 영어, 설치 가이드는 영어와 한국어다.
 - 완전한 멀티 테넌시는 아직 없다.
 - OpenWrt 기반 CPE와 시뮬레이터로 시험했다. 다른 제조사 장비는 우리가 아직 못 본 동작을
   할 수 있다. 제보를 환영한다.
@@ -107,8 +107,8 @@ musl 바이너리 하나로, 약 22 MB다.
 ```bash
 git clone https://github.com/pdh0085/dhonomos.git && cd dhonomos
 docker build -t dhonomos:dev .
-cp deploy/dhonomos.env.example deploy/dhonomos.env   # fill in the secrets, CPE credentials, ACS cert
-docker compose -f deploy/docker-compose.yml up -d
+cp deploy/dhonomos.env.example deploy/dhonomos.env   # 비밀값(MQTT_* 포함), CPE 자격 증명, ACS 인증서
+docker compose --env-file deploy/dhonomos.env -f deploy/docker-compose.yml up -d
 ```
 
 그다음 CPE의 ACS URL을 이 서버로 맞추면 된다.
